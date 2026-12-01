@@ -1,0 +1,43 @@
+.navbar{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px 0px 12px;
+    gap: 8px;
+   
+    background-color: #fef7ff;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    z-index: 0;
+
+}
+
+.links{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 8px 8px 0px;
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+}
+
+.account-links{
+    display: flex;
+    gap: 20px;
+}
+
+.links-css{
+    text-decoration: none;
+}
+
+.links-css:hover{
+    text-decoration: underline;
+}
+
+.links-css:active{
+    transform:scale(0.95);
+}

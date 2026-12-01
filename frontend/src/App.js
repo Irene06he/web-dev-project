@@ -1,26 +1,34 @@
 import logo from './logo.svg';
 import './App.css';
+import {BrowserRouter, Routes,Route} from 'react-router-dom'
+import Navbar from './component/Navbar'
+import SideBar from './component/Sidebar'
+import MainPage from './pages/MainPage'
+import LoginPage from './pages/LoginPage'
+import SignUpPage from './pages/SignUpPage'
+import SavedPage from './pages/SavedPage'
+import FilterPage from './pages/FilterPage'
+import NearByBathroom from './pages/NearByBathroomList'
 
 function App() {
   return (
-    <main>
-      <h1>heading</h1>
-      <h2>heading 2</h2>
-      <h3>heading 3</h3>
+    <>
+    <BrowserRouter>
+      <Navbar />
+      <SideBar />
 
-      <p>paragraph</p>
+      <Routes>
 
-      <button>click here !</button>
-      <br></br>
-      <input type="checkbox" />checkbox
-      <div> this is a division </div>
-
-      <div class="input-group">
-        <label for="username">Username</label>
-        <input type="text" id="username" name="username" placeholder="Enter your username" />
-      </div>
-
-    </main>
+      <Route path="/" element = {<MainPage />} />
+      <Route path= "/login" element = {<LoginPage />} />
+      <Route path= "/signup" element = {<SignUpPage />} />
+      <Route path = "saved" element = {<SavedPage />} />
+      <Route path = "filter" element = {<FilterPage />} />
+      <Route path = "near-by-bathroom" element = {<NearByBathroom />} />
+      
+      </Routes>
+    </BrowserRouter>
+    </>
   )
 
 }
