@@ -19,9 +19,8 @@ function App() {
 
       <Navbar />
 
-      <div style={{display: 'flex' , flexDirection: 'row' , width: '100%' , height: '100vh'}}>
+      <div>
         <SideBar openFilter= {openFilter} setOpenFilter={setOpenFilter}/>
-        <Map/>
       </div>
 
         {/**?   <Navbar />
