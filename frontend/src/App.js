@@ -1,4 +1,4 @@
-import logo from './logo.svg';
+//import logo from './logo.svg';
 import './App.css';
 import {BrowserRouter, Routes,Route} from 'react-router-dom'
 import Navbar from './component/Navbar'
@@ -9,13 +9,18 @@ import SignUpPage from './pages/SignUpPage'
 import SavedPage from './pages/SavedPage'
 import FilterPage from './pages/FilterPage'
 import NearByBathroom from './pages/NearByBathroomList'
+import Map from './component/Map'
 
 function App() {
   return (
     <>
     <BrowserRouter>
       <Navbar />
-      <SideBar />
+
+      <div style={{display: 'flex' , flexDirection: 'row' , width: '100%' , height: '100vh'}}>
+        <SideBar/>
+        <Map/>
+      </div>
 
       <Routes>
 
@@ -27,6 +32,7 @@ function App() {
       <Route path = "near-by-bathroom" element = {<NearByBathroom />} />
       
       </Routes>
+
     </BrowserRouter>
     </>
   )
