@@ -5,35 +5,45 @@ import NavIcon from '../asset/nav.png'
 import Icon from '../asset/saved.png'
 import FilterIcon from '../asset/filterIcon.png'
 import RecentIcon from '../asset/recentIcon.png'
-import AddIcon from '../asset/addIcon.png'
-import MapIcon from '../asset/mapIcon.png'
 import {useState} from 'react'
+import FilterMenu from '../component/FilterMenu'
+import AddCircleIcon from '@mui/icons-material/AddCircle';
+import MapIcon from '@mui/icons-material/Map';
 
-export default function SideBar(){
-    const [openMenu, setOpenMenu] = useState(false);
+export default function SideBar({openFilter, setOpenFilter}){
+    
 
     return(
-        <div class = "side-bar">
+        <div>
+        <aside class = "side-bar">
             <div class ="menu">
 
-                <img class="menu-icon" src={MenuIcon}/>
-                <img class="nav-icon" src={NavIcon} />
-                <img class="add-icon" src = {AddIcon} />
+                <img class="menu-icon" src={MenuIcon} alt=""/>
+                <img class="nav-icon" src={NavIcon} alt=""/>
+                <AddCircleIcon sx={{width:"20px", height:"20px", padding:"10px"}}/>
 
                 <Link to ="/saved">
-                    <img class="icon" src ={Icon}/>
+                    <img class="icon" src ={Icon} alt=""/>
                 </Link>
                 <Link to = "/">
-                    <img class="icon"src ={RecentIcon} />
+                    <img class="icon"src ={RecentIcon}alt="" />
                 </Link>
                 <Link to="/filter">
-                    <img class="icon"src ={FilterIcon} />
+                    <img class="icon"src ={FilterIcon}alt=""  onClick={()=>setOpenFilter(true)}/>
                 </Link>
                  <Link to = "/">
-                    <img class="map-icon" src ={MapIcon} />
-                </Link>               
-
+                    <MapIcon />
+                </Link>
             </div>
+        </aside>
+
+            
+        <div>
+                {
+                    openFilter && 
+                        <FilterMenu openFilter= {openFilter} setOpenFilter={setOpenFilter}/>
+                }               
+        </div>
         </div>
 
     )

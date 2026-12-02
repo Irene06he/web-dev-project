@@ -10,7 +10,7 @@ import Stack from '@mui/material/Stack';
 export default function RestroomCard() {
 
   return (
-    <Card sx={{ maxWidth: 345,borderRadius:10 }}>
+    <Card sx={{ maxWidth: 345,borderRadius:5,marginLeft:'110px',marginTop:'5px' }}>
       <CardHeader
         title="Apple Soho"
         subheader="subhead"

@@ -10,7 +10,7 @@ import Stack from '@mui/material/Stack';
 export default function ReviewCard() {
 
   return (
-    <Card sx={{ maxWidth: 345 }}>
+    <Card sx={{ maxWidth: 345, marginLeft:'110px'}}>
       <CardHeader
         title="Apple Soho"
         subheader="subhead"
