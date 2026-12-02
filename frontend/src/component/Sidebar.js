@@ -28,9 +28,7 @@ export default function SideBar({openFilter, setOpenFilter}){
                 <Link to = "/">
                     <img class="icon"src ={RecentIcon}alt="" />
                 </Link>
-                <Link to="/filter">
                     <img class="icon"src ={FilterIcon}alt=""  onClick={()=>setOpenFilter(true)}/>
-                </Link>
                  <Link to = "/">
                     <MapIcon />
                 </Link>
