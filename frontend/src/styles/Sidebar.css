@@ -1,5 +1,5 @@
 .side-bar{
-    width:100px;
+    width:90px;
     min-height: 100vh;
     box-sizing: border-box;
     background-color: #fef7ff;
@@ -24,7 +24,6 @@
     align-items: center;
     justify-content: space-around;
 }
-
 
 @media (max-width: 768px) {
   .side-bar {

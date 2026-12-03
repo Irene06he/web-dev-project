@@ -12,19 +12,16 @@ import {useState} from 'react'
 
 function App() {
   const [openFilter, setOpenFilter] = useState(false);
+  const [openCard, setOpenCard] = useState(false);
 
   return (
     <>
     <BrowserRouter>
 
       <Navbar />
+      <SideBar openFilter= {openFilter} setOpenFilter={setOpenFilter} openCard={openCard} setOpenCard={setOpenCard}/>
 
-      <div>
-        <SideBar openFilter= {openFilter} setOpenFilter={setOpenFilter}/>
-      </div>
 
-        {/**?   <Navbar />
-          <SideBar openFilter= {openFilter} setOpenFilter={setOpenFilter}/>*/}
 
       <Routes>
 
