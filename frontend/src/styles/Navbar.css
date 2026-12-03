@@ -10,7 +10,6 @@
     order: 0;
     flex-grow: 0;
     z-index: 0;
-
 }
 
 .links{
@@ -40,5 +39,11 @@
 
 .links-css:active{
     transform:scale(0.95);
+}
+
+@media (max-width:768) {
+    .navbar{
+           width: 100%;
+    }
 }
 

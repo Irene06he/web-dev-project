@@ -1,6 +1,8 @@
+
+/*change to fixed for not moving the narbar - Irene*/
 #map {
-  position: absolute;
-  width: calc(100vw - 110px);
+  position: fixed; 
+  width: calc(100vw - 90px);
   height: 100%;
   right: 0px;
 }
