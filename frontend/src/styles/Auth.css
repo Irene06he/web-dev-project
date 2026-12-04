@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
+
+
+
+.auth-page{
+    margin-left: 90px;
+    padding: 20px;
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+    color: #1d1b20;
+}
+
+.auth-page h1{
+    margin: 0;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.auth-page h2{
+    margin: 16px 0 12px;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.auth-page img{
+    display: block;
+    width: 64px;
+    margin: 16px auto;
+}
+
+.auth-form{
+    width: 320px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.auth-text{
+    margin: 16px 0 8px;
+}
+
+/*Text field*/
+.auth-field{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 48px 6px 16px;
+    text-align: left;
+    font-size: 12px;
+    color: #49454f;
+    background: #e6e0e9;
+    border-bottom: 1px solid #49454f;
+    border-radius: 4px 4px 0 0;
+}
+
+.auth-field:focus-within{
+    border-bottom: 2px solid #6750a4;
+}
+
+.auth-field + .auth-field{
+    margin-top: 8px;
+}
+
+.auth-field input{
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 16px;
+    color: #1d1b20;
+}
+
+.auth-clear{
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.auth-helper{
+    margin: 4px 0 0 16px;
+    text-align: left;
+    font-size: 12px;
+    color: #49454f;
+}
+
+/*Button and link*/
+.auth-button{
+    margin-top: 16px;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 100px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1d1b20;
+    cursor: pointer;
+}
+
+.auth-button:hover{
+    background: #eaddff;
+}
+
+.auth-link{
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 14px;
+    color: #1d1b20;
+    text-decoration: none;
+}
+
+.auth-link:hover{
+    text-decoration: underline;
+}
+
+@media (max-width: 768px){
+    .auth-page{
+        margin-left: 0;
+        padding-bottom: 90px;
+    }
+}
