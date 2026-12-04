@@ -1,5 +1,5 @@
 import SavedCard from '../component/SavedCard'
-import mockData from '../data/mockData'
+import restroom from '../data/restrooms.json'
 import '../styles/MainPage.css'
 import {useNavigate} from 'react-router-dom'
 
@@ -10,7 +10,7 @@ export default function SavedPage(){
     return(
         <div class="saved-page">
             <button >Go Back</button>
-            {mockData.map((item) => (
+            {restroom.map((item) => (
                 <SavedCard
                 key={item.id}
                 bathroom={item}

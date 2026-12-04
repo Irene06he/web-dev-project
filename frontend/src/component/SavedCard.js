@@ -17,7 +17,7 @@ function SavedCard({ bathroom }) {
             <div class="card-content">
                     
                     <div class= "card-header">
-                        <h3>{bathroom.name}</h3>
+                        <h3>{bathroom.facility_name}</h3>
 
                         <Rating
                             name="text-feedback"
@@ -28,6 +28,7 @@ function SavedCard({ bathroom }) {
                             />
                     </div>
 
+                    {/* need to figure out how to convert coords into an address to input in here */}
                     <div class = "card-details">   
                     <p>{bathroom.address}</p>
                     <p>Consumer Only: {bathroom.consumer_only}</p>

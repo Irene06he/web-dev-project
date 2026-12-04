@@ -7,7 +7,6 @@ import LoginPage from './pages/LoginPage'
 import SignUpPage from './pages/SignUpPage'
 import SavedPage from './pages/SavedPage'
 import NearByBathroom from './pages/NearByBathroomList'
-import Map from './component/Map'
 import {useState} from 'react'
 
 function App() {

@@ -71,7 +71,7 @@ export default function AddLocationCard({openCard, setOpenCard}) {
             </div>
                 <Stack class = "btn-stack" direction="row" spacing={2}>
                 <Button onClick={cancel}variant="contained" sx={{backgroundColor:'#6750A4', borderRadius:4, fontSize:'10px'}}>Cancel</Button>
-                <Button variant="contained" sx={{backgroundColor:'#6750A4',borderRadius:4,fontSize:'10px'}}>Sumbit</Button>
+                <Button variant="contained" sx={{backgroundColor:'#6750A4',borderRadius:4,fontSize:'10px'}}>Submit</Button>
                 </Stack>
         </div>
     )
