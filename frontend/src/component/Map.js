@@ -20,7 +20,6 @@ export default function Map() {
             zoom: 12,
         });
 
-        // Store React roots so they can be unmounted during cleanup
         const popupRoots = [];
 
         map.on('load', () => {
@@ -62,10 +61,9 @@ export default function Map() {
                         }
                     }
 
-                    // Create a container for the SavedCard component
+                    // container 
                     const popupContainer = document.createElement('div');
 
-                    // Render SavedCard as a React component
                     const popupRoot = createRoot(popupContainer);
 
                     popupRoots.push(popupRoot);
