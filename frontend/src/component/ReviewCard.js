@@ -7,12 +7,14 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 
-export default function ReviewCard() {
+//import bathrooms from '../data/restrooms.json';
+
+export default function ReviewCard(br) {
 
   return (
-    <Card sx={{ maxWidth: 345, marginLeft:'110px'}}>
+    <Card sx={{ maxWidth: 345, marginLeft: '110px' }}>
       <CardHeader
-        title="Apple Soho"
+        title="name"
         subheader="subhead"
       />
       <CardMedia
@@ -23,25 +25,25 @@ export default function ReviewCard() {
       />
       <CardContent>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Address:103 Prince St New York NY 10012
+          Address:103 Prince St New York NY 10012
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-             Functional: Yes
+          Functional: {br.status}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-             Customer Only: No
+          Customer Only: No
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-             Is a code needed: No
+          Is a code needed: No
         </Typography>
 
       </CardContent>
       <CardActions disableSpacing>
-    <Stack direction="row" spacing={2}>
-      <Button variant="contained" sx={{backgroundColor:'#6750A4', borderRadius:4,fontSize:'8px'}}>Review</Button>
-      <Button variant="contained" sx={{backgroundColor:'#6750A4',borderRadius:4,fontSize:'8px'}}>Save</Button>
-      <Button variant="contained" sx={{backgroundColor:'#6750A4',borderRadius:4,fontSize:'8px'}}>See More Information</Button>
-    </Stack>     
+        <Stack direction="row" spacing={2}>
+          <Button variant="contained" sx={{ backgroundColor: '#6750A4', borderRadius: 4, fontSize: '8px' }}>Review</Button>
+          <Button variant="contained" sx={{ backgroundColor: '#6750A4', borderRadius: 4, fontSize: '8px' }}>Save</Button>
+          <Button variant="contained" sx={{ backgroundColor: '#6750A4', borderRadius: 4, fontSize: '8px' }}>See More Information</Button>
+        </Stack>
       </CardActions>
 
     </Card>

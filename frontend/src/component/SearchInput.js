@@ -9,21 +9,23 @@ export default function SearchInput() {
   return (
     <Paper
       component="form"
-      sx={{p: '2px 4px', display: 'flex', alignItems: 'center', width: 400, ml:{xs:'20px',sm:'110px'}, borderRadius: '12px',
+      sx={{
+        p: '2px 4px', display: 'flex', alignItems: 'center', width: 400, ml: { xs: '20px', sm: '110px' }, borderRadius: '12px',
         position: 'relative',
         zIndex: 1000,
-        top:'10px'}}
+        top: '10px'
+      }}
     >
       <InputBase
-        sx={{ ml: 1, flex: 1,backgroundColor:'#ffffff' }}
-        placeholder="Search near by bathroom"
+        sx={{ ml: 1, flex: 1, backgroundColor: '#ffffff' }}
+        placeholder="Search nearby bathroom"
         inputProps={{ 'aria-label': 'search near by bathrooms' }}
       />
-      <IconButton type="button" sx={{ p: '10px' ,backgroundColor:"#ffffff" }} aria-label="search">
+      <IconButton type="button" sx={{ p: '10px', backgroundColor: "#ffffff" }} aria-label="search">
         <SearchIcon />
       </IconButton>
       <Divider sx={{ height: 28, m: 0.5 }} orientation="vertical" />
-      <IconButton color="primary" sx={{ p: '10px' ,backgroundColor:"#ffffff"}} aria-label="directions">
+      <IconButton color="primary" sx={{ p: '10px', backgroundColor: "#ffffff" }} aria-label="directions">
         <DirectionsIcon />
       </IconButton>
     </Paper>

@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
+import { createRoot } from 'react-dom/client';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import * as maplibregl from 'https://unpkg.com/maplibre-gl@^6.20.0/dist/maplibre-gl.mjs';
 
 import mapAsset from '../asset/map.json';
 import '../styles/Map.css';
-import bathrooms from '../data/restrooms.json';
 
-import * as maplibregl from 'https://unpkg.com/maplibre-gl@^6.20.0/dist/maplibre-gl.mjs';
+import bathrooms from '../data/restrooms.json';
+import PopUpCard from '../component/PopUpCard.js'
 
 export default function Map() {
 
@@ -18,6 +20,9 @@ export default function Map() {
             zoom: 12,
         });
 
+        // Store React roots so they can be unmounted during cleanup
+        const popupRoots = [];
+
         map.on('load', () => {
 
             // function to display bathrooms within certain radicus amt 
@@ -26,16 +31,16 @@ export default function Map() {
                 // have to convert it into miles. the first number is in miles, the second is what we are converting it by 
                 const radius = 2 * 1609.344;
 
-                bathrooms.forEach((facility) => {
+                bathrooms.forEach((bathroom) => {
 
-                    const latitude = parseFloat(facility.latitude);
-                    const longitude = parseFloat(facility.longitude);
+                    const latitude = parseFloat(bathroom.latitude);
+                    const longitude = parseFloat(bathroom.longitude);
 
                     // skip invalid coords or non functional  bathrooms
                     if (
                         !Number.isFinite(latitude) ||
                         !Number.isFinite(longitude) ||
-                        facility.status !== "Operational"
+                        bathroom.status !== "Operational"
                     ) {
                         return;
                     }
@@ -57,20 +62,26 @@ export default function Map() {
                         }
                     }
 
+                    // Create a container for the SavedCard component
+                    const popupContainer = document.createElement('div');
+
+                    // Render SavedCard as a React component
+                    const popupRoot = createRoot(popupContainer);
+
+                    popupRoots.push(popupRoot);
+
+                    popupRoot.render(
+                        <PopUpCard
+                            bathroom={bathroom}
+                            distance={distance}
+                        />
+                    );
+
                     //  marker per br 
                     new maplibregl.Marker()
                         .setLngLat([longitude, latitude])
                         .setPopup(
-                            new maplibregl.Popup().setHTML(`
-                                <h3>${facility.facility_name}</h3>
-                                <p>Type: ${facility.location_type}</p>
-                                <p>Operator: ${facility.operator}</p>
-                                <p>Status: ${facility.status}</p>
-                                ${distance !== null
-                                    ? `<p>Distance: ${(distance / 1609.344).toFixed(2)} miles</p>`
-                                    : ''
-                                }
-                            `)
+                            new maplibregl.Popup().setDOMContent(popupContainer)
                         )
                         .addTo(map);
 
@@ -122,7 +133,10 @@ export default function Map() {
 
         });
 
-        return () => map.remove();
+        return () => {
+            popupRoots.forEach((root) => root.unmount());
+            map.remove();
+        };
 
     }, []);
 
