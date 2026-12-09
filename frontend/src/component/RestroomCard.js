@@ -7,13 +7,13 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 
-export default function RestroomCard() {
+export default function RestroomCard({ bathroom }) {
 
   return (
     <Card sx={{ maxWidth: 345,borderRadius:5,marginLeft:'110px',marginTop:'5px' }}>
       <CardHeader
-        title="Apple Soho"
-        subheader="subhead"
+        title={bathroom.facility_name}
+        subheader={bathroom.location_type}
       />
       <CardMedia
         component="img"
@@ -23,16 +23,16 @@ export default function RestroomCard() {
       />
       <CardContent>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Address:103 Prince St New York NY 10012
+            Address: {bathroom.address || "Unknown"}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-             Functional: Yes
+             Functional: {bathroom.status === "Operational" ? "Yes" : "No"}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-             Customer Only: No
+             Accessibility: {bathroom.accessibility || "Unknown"}
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-             Is a code needed: No
+             Hours: {bathroom.hours_of_operation || "Unknown"}
         </Typography>
 
       </CardContent>
