@@ -1,7 +1,7 @@
 import {Link} from 'react-router-dom'
 import '../styles/Navbar.css'
 
-export default function Navbar({user, setUser}){
+export default function Navbar({user, setUser, isLoggedIn}){
 
     async function handleLogout(){
         await fetch('/api/auth/logout', {method: 'POST'})
@@ -13,7 +13,7 @@ export default function Navbar({user, setUser}){
             <div class = "links">
             <Link to = "/" class="links-css">NYC Restroom Locator</Link>
                 <div class = "account-links">
-                {user ? (
+                {isLoggedIn ? (
                     <>
                     <span>Hi, {user.username}</span>
                     <Link to = "/" class="links-css" onClick={handleLogout}>Log out </Link>
