@@ -6,11 +6,14 @@ import MainPage from './pages/MainPage'
 import LoginPage from './pages/LoginPage'
 import SignUpPage from './pages/SignUpPage'
 import SavedPage from './pages/SavedPage'
-import NearByBathroom from './pages/NearByBathroomList'
 import {useState} from 'react'
+import ReviewPage from './pages/ReviewPage'
+import RecentPage from './pages/RecentPage'
 
 function App() {
+  //open pop-up filter
   const [openFilter, setOpenFilter] = useState(false);
+  //open pop-up add-bathroom form
   const [openCard, setOpenCard] = useState(false);
 
   return (
@@ -18,7 +21,13 @@ function App() {
     <BrowserRouter>
 
       <Navbar />
-      <SideBar openFilter= {openFilter} setOpenFilter={setOpenFilter} openCard={openCard} setOpenCard={setOpenCard}/>
+      <SideBar 
+          openFilter= {openFilter} 
+          setOpenFilter={setOpenFilter} 
+          openCard={openCard} 
+          setOpenCard={setOpenCard}
+      
+      />
 
 
 
@@ -27,8 +36,11 @@ function App() {
       <Route path="/" element = {<MainPage />} />
       <Route path= "/login" element = {<LoginPage />} />
       <Route path= "/signup" element = {<SignUpPage />} />
-      <Route path = "saved" element = {<SavedPage />} />
-      <Route path = "near-by-bathroom" element = {<NearByBathroom />} />
+      <Route 
+        path = "/saved" 
+        element = {<SavedPage/>} />
+      <Route path = "/recent" element={<RecentPage />} />
+      <Route path = "/review" element = {<ReviewPage />} />
       
       </Routes>
 

@@ -1,12 +1,11 @@
 import '../styles/MainPage.css'
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
-import MenuIcon from '../asset/menuIcon.png'
 import Rating from '@mui/material/Rating';
 import StarIcon from '@mui/icons-material/Star';
 
 
-function SavedCard({ bathroom }) {
+function SavedCard({bathroom}) {
     const value = 3.5
   return (
     <div class="saved-container">
@@ -30,8 +29,12 @@ function SavedCard({ bathroom }) {
 
                     {/* need to figure out how to convert coords into an address to input in here */}
                     <div class = "card-details">   
-                    <p>{bathroom.address}</p>
+                    <p>Address:{bathroom.address}</p>
+                    <p>Women's:</p>
+                    <p>Men's:</p>
+                    <p>Accesible:</p>
                     <p>Consumer Only: {bathroom.consumer_only}</p>
+                    <p>Code Needed:</p>
                     </div>
 
                 </div>

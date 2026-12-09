@@ -2,13 +2,12 @@ import Checkbox from '@mui/material/Checkbox';
 import '../styles/MainPage.css'
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
-import {useNavigate} from 'react-router-dom'
 
 export default function FilterMenu({openFilter, setOpenFilter}) { 
 
-    const navigate = useNavigate();
 
-    const cancel = () =>{
+
+    const handleCancel = () =>{
         setOpenFilter(false)
     }
 
@@ -78,7 +77,7 @@ export default function FilterMenu({openFilter, setOpenFilter}) {
            
             </div>
                 <Stack class = "btn-stack" direction="row" spacing={2}>
-                <Button onClick={cancel}variant="contained" sx={{backgroundColor:'#6750A4', borderRadius:4, fontSize:'10px'}}>Cancel</Button>
+                <Button onClick={handleCancel}variant="contained" sx={{backgroundColor:'#6750A4', borderRadius:4, fontSize:'10px'}}>Cancel</Button>
                 <Button variant="contained" sx={{backgroundColor:'#6750A4',borderRadius:4,fontSize:'10px'}}>Clear All</Button>
                 <Button variant="contained" sx={{backgroundColor:'#6750A4',borderRadius:4,fontSize:'10px'}}>Apply</Button>
                 </Stack>

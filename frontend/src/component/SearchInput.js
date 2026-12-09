@@ -9,8 +9,10 @@ export default function SearchInput() {
   return (
     <Paper
       component="form"
-      sx={{p: '2px 4px', display: 'flex', alignItems: 'center', width: 400, ml:{xs:'20px',sm:'110px'}, borderRadius: '12px',
-        position: 'relative',
+      sx={{p: '2px 4px', display: 'flex', alignItems: 'center', justifyContent:{xs:'center'} ,width: {sm:'400px'}, ml:{xs:'auto',sm:'110px'},borderRadius: '12px',
+      left:{xs:'10px'},
+      right:{xs:'10px'},  
+      position:{ xs:'absolute',sm:'relative'},
         zIndex: 1000,
         top:'10px'}}
     >
