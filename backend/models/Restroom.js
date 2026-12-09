@@ -1,27 +1,24 @@
-import express from 'express'
 import mongoose from 'mongoose'
-import Restroom from '../models/Restroom.js'
 
-const router = express.Router()
-
-// GET /api/restrooms  
-router.get('/', async (req, res) => {
-    const restrooms = await Restroom.find()
-    res.json(restrooms)
+const restroomSchema = new mongoose.Schema({
+    facility_name: {type: String, required: true},
+    location_type: String,
+    operator: String,
+    status: String,
+    open: String,
+    hours_of_operation: String,
+    changing_stations: String,
+    accessibility: String,
+    restroom_type: String,
+    menstrual_friendly: String,
+    website: {url: String},
+    additional_notes: String,
+    latitude: String,
+    longitude: String,
+    location_1: {
+        type: {type: String},
+        coordinates: [Number]
+    }
 })
 
-// GET /api/restrooms/:id  
-router.get('/:id', async (req, res) => {
-    if (!mongoose.isValidObjectId(req.params.id)) {
-        return res.status(404).json({error: 'Restroom not found.'})
-    }
-
-    const restroom = await Restroom.findById(req.params.id)
-
-    if (!restroom) {
-        return res.status(404).json({error: 'Restroom not found.'})
-    }
-    res.json(restroom)
-})
-
-export default router
+export default mongoose.model('Restroom', restroomSchema)
