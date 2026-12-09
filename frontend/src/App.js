@@ -6,14 +6,8 @@ import MainPage from './pages/MainPage'
 import LoginPage from './pages/LoginPage'
 import SignUpPage from './pages/SignUpPage'
 import SavedPage from './pages/SavedPage'
-<<<<<<< HEAD
-import {useState} from 'react'
-import ReviewPage from './pages/ReviewPage'
-import RecentPage from './pages/RecentPage'
-=======
-import NearByBathroom from './pages/NearByBathroomList'
 import {useState, useEffect} from 'react'
->>>>>>> origin/main
+import ReviewPage from './pages/ReviewPage'
 
 function App() {
   //open pop-up filter
@@ -40,39 +34,18 @@ function App() {
     <>
     <BrowserRouter>
 
-<<<<<<< HEAD
-      <Navbar />
-      <SideBar 
-          openFilter= {openFilter} 
-          setOpenFilter={setOpenFilter} 
-          openCard={openCard} 
-          setOpenCard={setOpenCard}
-      
-      />
-=======
       <Navbar user={user} setUser={setUser} isLoggedIn={isLoggedIn} />
       <SideBar openFilter= {openFilter} setOpenFilter={setOpenFilter} openCard={openCard} setOpenCard={setOpenCard} isLoggedIn={isLoggedIn}/>
->>>>>>> origin/main
 
 
 
       <Routes>
 
       <Route path="/" element = {<MainPage />} />
-<<<<<<< HEAD
-      <Route path= "/login" element = {<LoginPage />} />
-      <Route path= "/signup" element = {<SignUpPage />} />
-      <Route 
-        path = "/saved" 
-        element = {<SavedPage/>} />
-      <Route path = "/recent" element={<RecentPage />} />
-      <Route path = "/review" element = {<ReviewPage />} />
-=======
       <Route path= "/login" element = {<LoginPage setUser={setUser} />} />
       <Route path= "/signup" element = {<SignUpPage setUser={setUser} />} />
-      <Route path = "saved" element = {isLoggedIn ? <SavedPage /> : <Navigate to="/login" />} />
-      <Route path = "near-by-bathroom" element = {<NearByBathroom />} />
->>>>>>> origin/main
+      <Route path = "/review" element = {isLoggedIn ? <SavedPage /> : <Navigate to="/login" />} />
+      <Route path = "/review" element = {<ReviewPage />} />
       
       </Routes>
 

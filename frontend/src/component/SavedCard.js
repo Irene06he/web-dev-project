@@ -28,19 +28,9 @@ function SavedCard({bathroom}) {
                     </div>
 
                     {/* need to figure out how to convert coords into an address to input in here */}
-<<<<<<< HEAD
-                    <div class = "card-details">   
-                    <p>Address:{bathroom.address}</p>
-                    <p>Women's:</p>
-                    <p>Men's:</p>
-                    <p>Accesible:</p>
-                    <p>Consumer Only: {bathroom.consumer_only}</p>
-                    <p>Code Needed:</p>
-=======
                     <div class="card-details">
                         <p>{bathroom.address}</p>
                         <p>Consumer Only: {bathroom.consumer_only}</p>
->>>>>>> origin/main
                     </div>
 
                 </div>
