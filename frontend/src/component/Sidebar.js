@@ -9,7 +9,7 @@ import MapIcon from '@mui/icons-material/Map';
 import AddLocationCard from '../component/AddLocationCard'
 import { useLocation } from 'react-router-dom'
 
-export default function SideBar({openFilter, setOpenFilter,openCard,setOpenCard}){
+export default function SideBar({openFilter, setOpenFilter,openCard,setOpenCard,isLoggedIn}){
 
     // only pop up on main page
     const location = useLocation();
@@ -45,10 +45,12 @@ export default function SideBar({openFilter, setOpenFilter,openCard,setOpenCard}
                         }}
                 />
 
-                <Link to ="/saved">
-                    <img class="icon" src ={Icon} alt=""/>
-                </Link>
-                <Link to = "/recent">
+                {isLoggedIn && (
+                    <Link to ="/saved">
+                        <img class="icon" src ={Icon} alt=""/>
+                    </Link>
+                )}
+                <Link to = "/">
                     <img class="icon"src ={RecentIcon}alt="" />
                 </Link>
                 

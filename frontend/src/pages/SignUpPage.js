@@ -1,17 +1,36 @@
 import {useState} from 'react'
-import {Link} from 'react-router-dom'
+import {Link, useNavigate} from 'react-router-dom'
 import HighlightOffIcon from '@mui/icons-material/HighlightOff'
 import pinLogo from '../asset/bathroomIcon.png'
 import '../styles/Auth.css'
 
-export default function SignUpPage(){
+export default function SignUpPage({setUser}){
 
+    const navigate = useNavigate()
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
+    const [message, setMessage] = useState('')
 
-    function handleSubmit(e){
+    async function handleSubmit(e){
         e.preventDefault()
-        console.log('sign up:', username)   // backend call goes here later
+
+        try {
+            const res = await fetch('/api/auth/signup', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username, password})
+            })
+            const data = await res.json()
+
+            if (res.ok) {
+                setUser(data.user)
+                navigate('/')
+            } else {
+                setMessage(data.error)
+            }
+        } catch {
+            setMessage('Could not reach the server.')
+        }
     }
 
     return(
@@ -38,6 +57,8 @@ export default function SignUpPage(){
                     {password && <HighlightOffIcon className="auth-clear" fontSize="small" onClick={()=>setPassword('')}/>}
                 </label>
                 <p className="auth-helper">at least 6 characters long.</p>
+
+                {message && <p className="auth-error">{message}</p>}
 
                 <button className="auth-button" type="submit">Sign up</button>
             </form>
