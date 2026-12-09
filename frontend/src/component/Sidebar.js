@@ -9,7 +9,7 @@ import AddCircleIcon from '@mui/icons-material/AddCircle';
 import MapIcon from '@mui/icons-material/Map';
 import AddLocationCard from '../component/AddLocationCard'
 
-export default function SideBar({openFilter, setOpenFilter,openCard,setOpenCard}){
+export default function SideBar({openFilter, setOpenFilter,openCard,setOpenCard,isLoggedIn}){
     
 
     return(
@@ -23,9 +23,11 @@ export default function SideBar({openFilter, setOpenFilter,openCard,setOpenCard}
 
                 <AddCircleIcon onClick={()=>setOpenCard(true)} sx={{width:"20px", height:"20px", padding:"10px"}}/>
 
-                <Link to ="/saved">
-                    <img class="icon" src ={Icon} alt=""/>
-                </Link>
+                {isLoggedIn && (
+                    <Link to ="/saved">
+                        <img class="icon" src ={Icon} alt=""/>
+                    </Link>
+                )}
                 <Link to = "/">
                     <img class="icon"src ={RecentIcon}alt="" />
                 </Link>
