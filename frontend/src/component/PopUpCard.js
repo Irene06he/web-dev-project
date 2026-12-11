@@ -1,16 +1,32 @@
-import ReverseGeocode from '../component/ReverseGeocode.js'
+import validateCoordinates from './validateCoordinates.js';
+import { useState } from 'react';
 
 export default function RestroomPopup({ bathroom, distance }) {
+
+    const [address, setAddress] = useState("");
+
+    const handleCoordinates = async () => {
+        try {
+            const result = await validateCoordinates(
+                40.7128,
+                -74.0060
+            );
+
+            setAddress(result.address);
+
+        } catch (error) {
+            console.error("Geocoding error:", error);
+        }
+    }
+
     return (
         <div className="restroom-popup">
             <h3>{bathroom.bathroom_name}</h3>
 
             <h4>Address:
                 {/* below doesnt work as i intend for it to :( */}
-                <ReverseGeocode
-                    latitude={bathroom.latitude}
-                    longitude={bathroom.longitude}
-                /> </h4>
+                {address}
+            </h4>
 
             <p>
                 <strong>Type:</strong> {bathroom.location_type}
@@ -18,10 +34,6 @@ export default function RestroomPopup({ bathroom, distance }) {
 
             <p>
                 <strong>Operator:</strong> {bathroom.operator}
-            </p>
-
-            <p>
-                <strong>Status:</strong> {bathroom.status || "Unknown"}
             </p>
 
             <p>

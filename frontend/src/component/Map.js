@@ -1,7 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
+
 import 'maplibre-gl/dist/maplibre-gl.css';
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@^6.20.0/dist/maplibre-gl.mjs';
+// https://maplibre.org/maplibre-gl-js/docs/API/
 
 import mapAsset from '../asset/map.json';
 import '../styles/Map.css';
@@ -9,7 +11,27 @@ import '../styles/Map.css';
 import bathrooms from '../data/restrooms.json';
 import PopUpCard from '../component/PopUpCard.js'
 
+import SearchInput from '../component/SearchInput';
+import { validateAddress } from '../component/validateAddress.js';
+
+
 export default function Map() {
+
+    const mapRef = useRef(null);
+
+    const [searchLocation, setSearchLocation] = useState(null);
+    const [error, setError] = useState('');
+
+    // check if valid address / location is entered 
+    async function handleSearch(searchTerm) {
+        try {
+            setError('');
+            const coordinates = await validateAddress(searchTerm);
+            setSearchLocation(coordinates);
+        } catch (error) {
+            setError(error.message || 'Invalid address');
+        }
+    }
 
     useEffect(() => {
 
@@ -19,6 +41,8 @@ export default function Map() {
             center: [-74.0060, 40.7143], //hello financial district
             zoom: 12,
         });
+
+        mapRef.current = map;
 
         const popupRoots = [];
 
