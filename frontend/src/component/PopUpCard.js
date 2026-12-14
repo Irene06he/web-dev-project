@@ -1,8 +1,8 @@
-import validateCoordinates from './validateCoordinates.js';
-import { useState } from 'react';
+//import validateCoordinates from './validateCoordinates.js';
+//import { useState } from 'react';
 
 export default function RestroomPopup({ bathroom, distance }) {
-
+/*
     const [address, setAddress] = useState("");
 
     const handleCoordinates = async () => {
@@ -17,16 +17,16 @@ export default function RestroomPopup({ bathroom, distance }) {
         } catch (error) {
             console.error("Geocoding error:", error);
         }
-    }
+    }*/
 
     return (
         <div className="restroom-popup">
             <h3>{bathroom.bathroom_name}</h3>
 
-            <button onClick={handleCoordinates}>Get Address</button>
+
             <h4>Address:
                 {/* below doesnt work as i intend for it to :( */}
-                {address}
+                {/*{address}*/}
             </h4>
 
             <p>
