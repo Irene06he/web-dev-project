@@ -10,7 +10,7 @@ import { validateAddress } from './validateAddress';
 
 export default function SearchInput({ onSearch }) {
   const [searchTerm, setSearchTerm] = useState('');
-  const [error1, setError] = useState('');
+  const [errors, setErrors] = useState('');
   const [searchLocation, setSearchLocation] = useState({ latitude: null, longitude: null });
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export default function SearchInput({ onSearch }) {
     if (!trimmedTerm) return;
 
     setSearchTerm('');
-    setError('');
+    setErrors('');
 
     try {
       const coordinates = await validateAddress(trimmedTerm);
@@ -31,7 +31,7 @@ export default function SearchInput({ onSearch }) {
 
       onSearch(trimmedTerm, coordinates);
     } catch (error) {
-      setError(error.message || 'Invalid address');
+      setErrors(error.message || 'Invalid address');
     }
   }
 
