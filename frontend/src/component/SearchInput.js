@@ -10,7 +10,7 @@ import { validateAddress } from './validateAddress';
 
 export default function SearchInput({ onSearch }) {
   const [searchTerm, setSearchTerm] = useState('');
-  const [errors, setErrors] = useState('');
+  const [, setErrors] = useState('');
   const [searchLocation, setSearchLocation] = useState({ latitude: null, longitude: null });
 
   useEffect(() => {

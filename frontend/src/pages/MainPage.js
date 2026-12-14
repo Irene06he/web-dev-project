@@ -1,11 +1,7 @@
 import Map from '../component/Map'
 import SearchInput from '../component/SearchInput'
 
-import { useState } from 'react';
-
-export default function MainPage() {
-
-    const [searchTerm, setSearchTerm] = useState('');
+export default function MainPage({searchTerm,setSearchTerm}) {
 
     function handleSubmit(searchTerm) {
         setSearchTerm(searchTerm);

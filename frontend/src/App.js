@@ -18,6 +18,7 @@ function App() {
   const [user, setUser] = useState(null);
   const [checked, setChecked] = useState(false);   
 
+      const [searchTerm, setSearchTerm] = useState('');
   const isLoggedIn = user !== null;
 
   // when the page loads, ask the server if we are still logged in
@@ -42,7 +43,7 @@ function App() {
 
       <Routes>
 
-      <Route path="/" element = {<MainPage />} />
+      <Route path="/" element = {<MainPage searchTerm={searchTerm} setSearchTerm={setSearchTerm}/>} />
       <Route path= "/login" element = {<LoginPage setUser={setUser} />} />
       <Route path= "/signup" element = {<SignUpPage setUser={setUser} />} />
       <Route path = "/saved" element = {isLoggedIn ? <SavedPage /> : <Navigate to="/login" />} />
