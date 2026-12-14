@@ -3,6 +3,7 @@ import {Link, useNavigate} from 'react-router-dom'
 import HighlightOffIcon from '@mui/icons-material/HighlightOff'
 import pinLogo from '../asset/bathroomIcon.png'
 import '../styles/Auth.css'
+import API_URL from '../api'
 
 export default function LoginPage({setUser}){
 
@@ -15,7 +16,7 @@ export default function LoginPage({setUser}){
         e.preventDefault()
 
         try {
-            const res = await fetch('/api/auth/login', {
+            const res = await fetch(`${API_URL}/api/auth/login`, {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({username, password})

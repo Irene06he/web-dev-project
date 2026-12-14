@@ -9,6 +9,7 @@ import SavedPage from './pages/SavedPage'
 import {useState, useEffect} from 'react'
 import ReviewPage from './pages/ReviewPage'
 import RecentPage from './pages/RecentPage'
+import API_URL from './api';
 
 function App() {
   //open pop-up filter
@@ -23,7 +24,7 @@ function App() {
 
   // when the page loads, ask the server if we are still logged in
   useEffect(() => {
-    fetch('/api/auth/me')
+    fetch(`${API_URL}/api/auth/me`)
       .then((res) => res.ok ? res.json() : null)
       .then((data) => data && setUser(data.user))
       .catch(() => {})

@@ -2,6 +2,7 @@ import '../styles/MainPage.css'
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import { useState } from 'react';
+import API_URL from '../api';
 
 export default function AddLocationCard({ openCard, setOpenCard }) {
 
@@ -35,7 +36,7 @@ export default function AddLocationCard({ openCard, setOpenCard }) {
         const locationData = new FormData(e.target)
         const payload = Object.fromEntries(locationData.entries())
         try {
-            const response = await fetch('http://localhost:5001/api/restrooms/upload', {
+            const response = await fetch(`${API_URL}/api/restrooms/upload`, {
                 method: "POST",
                 credentials: 'include',
                 headers: {

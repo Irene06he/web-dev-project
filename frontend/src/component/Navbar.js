@@ -1,12 +1,12 @@
 import {Link} from 'react-router-dom'
 import '../styles/Navbar.css'
 import BathroomIcon from '../asset/bathroomIcon.png'
-
+import API_URL from '../api'
 
 export default function Navbar({user, setUser, isLoggedIn}){
 
     async function handleLogout(){
-        await fetch('/api/auth/logout', {method: 'POST'})
+        await fetch(`${API_URL}/api/auth/logout`, {method: 'POST'})
         setUser(null)
     }
 

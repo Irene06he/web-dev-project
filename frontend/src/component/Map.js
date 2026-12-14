@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
+import API_URL  from '../api.js';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@^6.20.0/dist/maplibre-gl.mjs';
@@ -34,7 +35,7 @@ export default function Map() {
                 // have to convert it into miles. the first number is in miles, the second is what we are converting it by 
                 const radius = 2 * 1609.344;
                 try {
-                    const response = await fetch('http://localhost:5001/api/restrooms/')
+                    const response = await fetch(`${API_URL}/api/restrooms/`)
                     if (!response.ok) {
                         throw new Error('HTTP error, status:', response.status)
                     }
