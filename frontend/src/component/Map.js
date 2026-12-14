@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useMemo,useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import API_URL  from '../api.js';
 
@@ -15,10 +15,22 @@ export default function Map() {
 
     const mapRef = useRef(null);
 
+    //for getting key
+const mapStyle = useMemo(() => ({
+    ...mapAsset,
+    sources: {
+        ...mapAsset.sources,
+        openmaptiles: {
+            ...mapAsset.sources.openmaptiles,
+            url: `${mapAsset.sources.openmaptiles.url}?key=${process.env.REACT_APP_MAPTILER_KEY}`
+        }
+    }
+}), []);
+
     useEffect(() => {
         const map = new maplibregl.Map({
             container: 'map',
-            style: mapAsset,
+            style: mapStyle,
             center: [-74.0060, 40.7143], //hello financial district
             zoom: 12,
         });
@@ -150,7 +162,7 @@ export default function Map() {
             map.remove();
         };
 
-    }, []);
+    }, [mapStyle]);
 
     return <div id="map" />;
 

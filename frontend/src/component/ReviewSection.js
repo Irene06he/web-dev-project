@@ -21,6 +21,8 @@ export default function ReviewSection({user,title,setTitle, review,setReview, ra
     
       const handleSubmit = () =>{
         if(!review.trim()) return;
+        if(!rating.trim())return;
+        if(!title.trim()) return;
     
         const newComment= {
             username:user.username,

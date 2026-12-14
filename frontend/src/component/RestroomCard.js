@@ -115,8 +115,8 @@ export default function RestroomCard({isLoggedIn,user}) {
              <Typography variant="body2" sx={{ marginTop:'10px',color: 'text.secondary' }}> Reviews:({comments.length})</Typography>
              <Divider sx={{marginBottom:'20px'}}/>
 
-             {comments.map((item,index)=>(
-              <div key={index}>
+             {comments.map((item)=>(
+              <div key={item}>
              <Typography variant="subtitle2" sx={{ color: 'text.primary', fontWeight:600 }}> {item.username}:</Typography>
               <Rating
                     name="text-feedback"
