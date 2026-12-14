@@ -35,32 +35,41 @@ export default function LoginPage({setUser}){
 
     return(
         <div className="auth-page">
-            <h1>RestroomLocatorNYC</h1>
-            <img src={pinLogo} alt=""/>
-            <h2>Login</h2>
+            <div className="auth-card">
 
-            <form className="auth-form" onSubmit={handleSubmit}>
+                <div className="auth-brand">
+                    <img src={pinLogo} alt=""/>
+                    <p className="auth-brand-name">RestroomLocatorNYC</p>
+                </div>
 
-                <label className="auth-field">
-                    Username
-                    <input type="text" placeholder="username" required
-                        value={username} onChange={(e)=>setUsername(e.target.value)}/>
-                    {username && <HighlightOffIcon className="auth-clear" fontSize="small" onClick={()=>setUsername('')}/>}
-                </label>
+                <div className="auth-panel">
+                    <h1>Login</h1>
 
-                <label className="auth-field">
-                    Password
-                    <input type="password" placeholder="password" required
-                        value={password} onChange={(e)=>setPassword(e.target.value)}/>
-                    {password && <HighlightOffIcon className="auth-clear" fontSize="small" onClick={()=>setPassword('')}/>}
-                </label>
+                    <form className="auth-form" onSubmit={handleSubmit}>
 
-                {message && <p className="auth-error">{message}</p>}
+                        <label className="auth-field">
+                            Username
+                            <input type="text" placeholder="username" required
+                                value={username} onChange={(e)=>setUsername(e.target.value)}/>
+                            {username && <HighlightOffIcon className="auth-clear" fontSize="small" onClick={()=>setUsername('')}/>}
+                        </label>
 
-                <button className="auth-button" type="submit">Login</button>
-            </form>
+                        <label className="auth-field">
+                            Password
+                            <input type="password" placeholder="password" required
+                                value={password} onChange={(e)=>setPassword(e.target.value)}/>
+                            {password && <HighlightOffIcon className="auth-clear" fontSize="small" onClick={()=>setPassword('')}/>}
+                        </label>
 
-            <Link className="auth-link" to="/signup">Don't have an account?</Link>
+                        {message && <p className="auth-error">{message}</p>}
+
+                        <button className="auth-button" type="submit">Login</button>
+                    </form>
+
+                    <Link className="auth-link" to="/signup">Don't have an account?</Link>
+                </div>
+
+            </div>
         </div>
     )
 }
