@@ -8,7 +8,7 @@ import '../styles/MainPage.css'
 import Rating from '@mui/material/Rating';
 import StarIcon from '@mui/icons-material/Star';
 
-export default function ReviewSection({title,setTitle, review,setReview, rating, setRating, tags,setTags, comments,setComments,openReview,setOpenReview }){
+export default function ReviewSection({user,title,setTitle, review,setReview, rating, setRating, tags,setTags, comments,setComments,openReview,setOpenReview }){
       const availableTags= ["Clean","Dirty","Functional","Disfunctional"]
 
     const handleTags=(tag) =>{
@@ -23,7 +23,7 @@ export default function ReviewSection({title,setTitle, review,setReview, rating,
         if(!review.trim()) return;
     
         const newComment= {
-            username:'Jess',
+            username:user.username,
             rating: rating,
             title:title,
             review:review,

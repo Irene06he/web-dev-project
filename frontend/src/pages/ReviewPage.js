@@ -1,12 +1,12 @@
 import RestroomCard from '../component/RestroomCard'
 
-export default function ReviewPage() {
+export default function ReviewPage({isLoggedIn,user}) {
 
 
   return (
 
     //for look at how restroom card looks like
-    <RestroomCard/>
+    <RestroomCard isLoggedIn={isLoggedIn} user={user}/>
 
   );
 }

@@ -50,7 +50,8 @@ export default function SideBar({openFilter, setOpenFilter,openCard,setOpenCard,
                         <img class="icon" src ={Icon} alt=""/>
                     </Link>
                 )}
-                <Link to = "/">
+
+                <Link to = "/recent">
                     <img class="icon"src ={RecentIcon}alt="" />
                 </Link>
                 

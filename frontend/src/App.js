@@ -8,6 +8,7 @@ import SignUpPage from './pages/SignUpPage'
 import SavedPage from './pages/SavedPage'
 import {useState, useEffect} from 'react'
 import ReviewPage from './pages/ReviewPage'
+import RecentPage from './pages/RecentPage'
 
 function App() {
   //open pop-up filter
@@ -44,8 +45,9 @@ function App() {
       <Route path="/" element = {<MainPage />} />
       <Route path= "/login" element = {<LoginPage setUser={setUser} />} />
       <Route path= "/signup" element = {<SignUpPage setUser={setUser} />} />
-      <Route path = "/review" element = {isLoggedIn ? <SavedPage /> : <Navigate to="/login" />} />
-      <Route path = "/review" element = {<ReviewPage />} />
+      <Route path = "/saved" element = {isLoggedIn ? <SavedPage /> : <Navigate to="/login" />} />
+      <Route path = "/review" element = {<ReviewPage isLoggedIn={isLoggedIn} user={user}/>} />
+      <Route path ="/recent" element ={<RecentPage />} />
       
       </Routes>
 

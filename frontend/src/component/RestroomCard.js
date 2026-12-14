@@ -14,7 +14,7 @@ import Rating from '@mui/material/Rating';
 import StarIcon from '@mui/icons-material/Star';
 import ReviewSection from '../component/ReviewSection'
 
-export default function RestroomCard({bathroom}) {
+export default function RestroomCard({isLoggedIn,user}) {
   //for open sections
   const [openReview, setOpenReview] = useState(false);
   const [seeMoreInformation, setSeeMoreInformation] = useState(false);
@@ -36,8 +36,8 @@ export default function RestroomCard({bathroom}) {
             marginTop:'5px',
             }}>
       <CardHeader
-        title={bathroom.facility_name}
-        subheader={bathroom.location_type}
+        title="title"
+        subheader="subheader"
       />
       <CardMedia
         component="img"
@@ -48,16 +48,16 @@ export default function RestroomCard({bathroom}) {
       <CardContent sx={{overflowY:'auto'}}>
 
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-            Address: {bathroom.address || "Unknown"}
+            Address: 
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-             Functional: {bathroom.status === "Operational" ? "Yes" : "No"}
+             Functional: 
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-             Accessibility: {bathroom.accessibility || "Unknown"}
+             Accessibility: 
         </Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-             Hours: {bathroom.hours_of_operation || "Unknown"}
+             Hours: 
         </Typography>
 
       {
@@ -82,8 +82,10 @@ export default function RestroomCard({bathroom}) {
       </CardActions>
 
       {
-        openReview &&(
+        (isLoggedIn && openReview ) ? (
+
           <ReviewSection 
+            user={user}
             title = {title}
             setTitle={setTitle}
             review={review}
@@ -97,6 +99,12 @@ export default function RestroomCard({bathroom}) {
             openReview={openReview}
             setOpenReview={setOpenReview}
               />
+        ):(
+          <div>
+            <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+              Would you like to share your experenice? You need an account. If you already logged in, just click review!
+            </Typography>
+          </div>
         )
       }
 
