@@ -50,9 +50,42 @@
     transform:scale(0.95);
 }
 
-@media (max-width:768) {
+/*Phones: keep the logo link and account links on one line*/
+@media (max-width: 768px) {
     .navbar{
-           width: 100%;
+        padding: 10px 12px 20px;
+    }
+
+    .links{
+        align-items: center;
+        padding: 8px 0 0;
+        gap: 12px;
+    }
+
+    .links-css{
+        white-space: nowrap;
+    }
+
+    .account-links{
+        gap: 16px;
+    }
+
+    .account-links span{
+        max-width: min(18vw, 120px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 400px) {
+    .links-css,
+    .account-links span{
+        font-size: 14px;
+    }
+
+    .account-links{
+        gap: 12px;
     }
 }
 

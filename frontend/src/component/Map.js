@@ -1,18 +1,20 @@
-import { useEffect } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
+
 import 'maplibre-gl/dist/maplibre-gl.css';
 import * as maplibregl from 'https://unpkg.com/maplibre-gl@^6.20.0/dist/maplibre-gl.mjs';
+// https://maplibre.org/maplibre-gl-js/docs/API/
 
 import mapAsset from '../asset/map.json';
 import '../styles/Map.css';
-
-import bathrooms from '../data/restrooms.json';
 import PopUpCard from '../component/PopUpCard.js'
+
 
 export default function Map() {
 
-    useEffect(() => {
+    const mapRef = useRef(null);
 
+    useEffect(() => {
         const map = new maplibregl.Map({
             container: 'map',
             style: mapAsset,
@@ -20,70 +22,81 @@ export default function Map() {
             zoom: 12,
         });
 
+        mapRef.current = map;
+
         const popupRoots = [];
 
         map.on('load', () => {
 
             // function to display bathrooms within certain radicus amt 
-            function displayBathrooms(userLocation = null) {
+            async function displayBathrooms(userLocation = null) {
 
                 // have to convert it into miles. the first number is in miles, the second is what we are converting it by 
                 const radius = 2 * 1609.344;
-
-                bathrooms.forEach((bathroom) => {
-
-                    const latitude = parseFloat(bathroom.latitude);
-                    const longitude = parseFloat(bathroom.longitude);
-
-                    // skip invalid coords or non functional  bathrooms
-                    if (
-                        !Number.isFinite(latitude) ||
-                        !Number.isFinite(longitude) ||
-                        bathroom.status !== "Operational"
-                    ) {
-                        return;
+                try {
+                    const response = await fetch('http://localhost:5001/api/restrooms/')
+                    if (!response.ok) {
+                        throw new Error('HTTP error, status:', response.status)
                     }
+                    const data = await response.json()
+                    console.log(data)
+                    data.forEach((bathroom) => {
 
-                    const restroomLocation = new maplibregl.LngLat(
-                        longitude,
-                        latitude
-                    );
+                        const latitude = parseFloat(bathroom.latitude);
+                        const longitude = parseFloat(bathroom.longitude);
 
-                    // if user allows us to view location, display br within 2m radicus. otherwise show all 
-                    let distance = null;
-
-                    if (userLocation) {
-                        distance = userLocation.distanceTo(restroomLocation);
-
-                        // ignore br outside of radicus 
-                        if (distance > radius) {
+                        // skip invalid coords or non functional  bathrooms
+                        if (
+                            !Number.isFinite(latitude) ||
+                            !Number.isFinite(longitude) ||
+                            bathroom.status !== "Operational"
+                        ) {
                             return;
                         }
-                    }
 
-                    // container 
-                    const popupContainer = document.createElement('div');
+                        const restroomLocation = new maplibregl.LngLat(
+                            longitude,
+                            latitude
+                        );
 
-                    const popupRoot = createRoot(popupContainer);
+                        // if user allows us to view location, display br within 2m radicus. otherwise show all 
+                        let distance = null;
 
-                    popupRoots.push(popupRoot);
+                        if (userLocation) {
+                            distance = userLocation.distanceTo(restroomLocation);
 
-                    popupRoot.render(
-                        <PopUpCard
-                            bathroom={bathroom}
-                            distance={distance}
-                        />
-                    );
+                            // ignore br outside of radicus 
+                            if (distance > radius) {
+                                return;
+                            }
+                        }
 
-                    //  marker per br 
-                    new maplibregl.Marker()
-                        .setLngLat([longitude, latitude])
-                        .setPopup(
-                            new maplibregl.Popup().setDOMContent(popupContainer)
-                        )
-                        .addTo(map);
+                        // container 
+                        const popupContainer = document.createElement('div');
 
-                });
+                        const popupRoot = createRoot(popupContainer);
+
+                        popupRoots.push(popupRoot);
+
+                        popupRoot.render(
+                            <PopUpCard
+                                bathroom={bathroom}
+                                distance={distance}
+                            />
+                        );
+
+                        //  marker per br 
+                        new maplibregl.Marker()
+                            .setLngLat([longitude, latitude])
+                            .setPopup(
+                                new maplibregl.Popup().setDOMContent(popupContainer)
+                            )
+                            .addTo(map);
+
+                    });
+                } catch (error) {
+                    console.log("Submission failed:", error)
+                }
             }
 
             // ask for user location 

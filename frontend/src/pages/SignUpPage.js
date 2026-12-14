@@ -35,35 +35,44 @@ export default function SignUpPage({setUser}){
 
     return(
         <div className="auth-page">
-            <h1>Sign Up</h1>
-            <h2>RestroomLocatorNYC</h2>
-            <img src={pinLogo} alt=""/>
+            <div className="auth-card">
 
-            <form className="auth-form" onSubmit={handleSubmit}>
+                <div className="auth-brand">
+                    <img src={pinLogo} alt=""/>
+                    <p className="auth-brand-name">RestroomLocatorNYC</p>
+                </div>
 
-                <p className="auth-text">Please enter a username.</p>
-                <label className="auth-field">
-                    Username
-                    <input type="text" placeholder="username" minLength={3} required
-                        value={username} onChange={(e)=>setUsername(e.target.value)}/>
-                    {username && <HighlightOffIcon className="auth-clear" fontSize="small" onClick={()=>setUsername('')}/>}
-                </label>
+                <div className="auth-panel">
+                    <h1>Sign Up</h1>
 
-                <p className="auth-text">Please enter a password.</p>
-                <label className="auth-field">
-                    Password
-                    <input type="password" placeholder="password" minLength={6} required
-                        value={password} onChange={(e)=>setPassword(e.target.value)}/>
-                    {password && <HighlightOffIcon className="auth-clear" fontSize="small" onClick={()=>setPassword('')}/>}
-                </label>
-                <p className="auth-helper">at least 6 characters long.</p>
+                    <form className="auth-form" onSubmit={handleSubmit}>
 
-                {message && <p className="auth-error">{message}</p>}
+                        <p className="auth-text">Please enter a username.</p>
+                        <label className="auth-field">
+                            Username
+                            <input type="text" placeholder="username" minLength={3} required
+                                value={username} onChange={(e)=>setUsername(e.target.value)}/>
+                            {username && <HighlightOffIcon className="auth-clear" fontSize="small" onClick={()=>setUsername('')}/>}
+                        </label>
 
-                <button className="auth-button" type="submit">Sign up</button>
-            </form>
+                        <p className="auth-text">Please enter a password.</p>
+                        <label className="auth-field">
+                            Password
+                            <input type="password" placeholder="password" minLength={6} required
+                                value={password} onChange={(e)=>setPassword(e.target.value)}/>
+                            {password && <HighlightOffIcon className="auth-clear" fontSize="small" onClick={()=>setPassword('')}/>}
+                        </label>
+                        <p className="auth-helper">at least 6 characters long.</p>
 
-            <Link className="auth-link" to="/login">Already have an account?</Link>
+                        {message && <p className="auth-error">{message}</p>}
+
+                        <button className="auth-button" type="submit">Sign up</button>
+                    </form>
+
+                    <Link className="auth-link" to="/login">Already have an account?</Link>
+                </div>
+
+            </div>
         </div>
     )
 }
